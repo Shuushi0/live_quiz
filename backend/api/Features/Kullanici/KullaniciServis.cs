@@ -27,4 +27,21 @@ public class KullaniciServis(
         await repository.EkleAsync(kullanici);
         return KayitSonucu.Tamam(kullanici.Id);
     }
+
+    public async Task<GirisSonucu> GirisYapAsync(GirisDto dto)
+    {
+        // Kayitta e-posta kucuk harfle saklandigi icin burada da ayni sekle getiriyoruz
+        var email = dto.Email.Trim().ToLowerInvariant();
+        var kullanici = await repository.EmailIleGetirAsync(email);
+
+        if (kullanici == null)
+            return GirisSonucu.Basarisiz();
+
+        // Girilen sifreyi veritabanindaki hash ile karsilastir
+        var dogrulama = sifreHasher.VerifyHashedPassword(kullanici, kullanici.SifreHash, dto.Sifre);
+        if (dogrulama == PasswordVerificationResult.Failed)
+            return GirisSonucu.Basarisiz();
+
+        return GirisSonucu.Tamam(kullanici.Id, $"{kullanici.Ad} {kullanici.Soyad}");
+    }
 }

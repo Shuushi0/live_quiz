@@ -13,4 +13,9 @@ public class KullaniciRepository(AppDbContext db) : IKullaniciRepository
         db.Set<KullaniciGirisi>().Add(kullanici);
         await db.SaveChangesAsync();
     }
+
+    public Task<KullaniciGirisi?> EmailIleGetirAsync(string email)
+    {
+        return db.Set<KullaniciGirisi>().FirstOrDefaultAsync(k => k.Email == email);
+    }
 }

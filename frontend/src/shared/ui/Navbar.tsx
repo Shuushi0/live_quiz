@@ -10,7 +10,7 @@ export default function Navbar() {
 
   // Giris yapildiysa uygulama sayfalari, yapilmadiysa giris/kayit linkleri
   const linkler = kullanici
-    ? [{ baslik: 'Örnek CRUD Tablosu', yol: '/ornek-tablo' }]
+    ? [{ baslik: 'Quizlerim', yol: '/quizler' }]
     : [
         { baslik: 'Giriş Yap', yol: '/giris' },
         { baslik: 'Kayıt Ol', yol: '/kayit' },
@@ -35,7 +35,8 @@ export default function Navbar() {
 
         <nav className="flex items-center space-x-1">
           {linkler.map(({ baslik, yol }) => {
-            const aktif = location.pathname === yol
+            // /quizler/yeni ve /quizler/:id de Quizlerim'i aktif gostersin
+            const aktif = location.pathname.startsWith(yol)
             return (
               <Link
                 key={yol}

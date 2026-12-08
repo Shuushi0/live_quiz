@@ -6,4 +6,5 @@ public interface IKullaniciRepository
     Task<bool> EmailVarMiAsync(string email);
     Task EkleAsync(KullaniciGirisi kullanici);
     Task<KullaniciGirisi?> EmailIleGetirAsync(string email);
+    Task<bool> VarMiAsync(Guid id);
 }

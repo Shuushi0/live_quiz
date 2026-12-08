@@ -18,4 +18,8 @@ public class KullaniciRepository(AppDbContext db) : IKullaniciRepository
     {
         return db.Set<KullaniciGirisi>().FirstOrDefaultAsync(k => k.Email == email);
     }
+
+    // Quiz eklerken kullanicinin var olup olmadigina bakmak icin
+    public Task<bool> VarMiAsync(Guid id)
+        => db.Set<KullaniciGirisi>().AnyAsync(k => k.Id == id);
 }

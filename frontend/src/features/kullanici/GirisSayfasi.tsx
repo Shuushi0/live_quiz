@@ -24,7 +24,7 @@ export default function GirisSayfasi() {
       const sonuc = await girisYap(form)
       // Kullanici bilgisini tarayicida sakla, Navbar buradan okuyor
       oturumuKaydet({ kullaniciId: sonuc.kullaniciId!, adSoyad: sonuc.adSoyad! })
-      navigate('/ornek-tablo')
+      navigate('/quizler')
     } catch (err) {
       setHata(err instanceof Error ? err.message : 'Giriş sırasında hata oluştu')
     } finally {

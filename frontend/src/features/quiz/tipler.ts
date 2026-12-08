@@ -2,7 +2,6 @@ import type { SoruItem } from '../soru/tipler'
 
 export type PuanlamaTuru = 'Statik' | 'HizaBagli'
 
-// Quizlerim ekranindaki her kart
 export interface QuizItem {
   id: string
   baslik: string
@@ -21,7 +20,6 @@ export interface QuizEkleIstegi {
   varsayilanSureSaniye: number
 }
 
-// Quiz detay ekrani: quiz bilgisi + sorular
 export interface QuizDetay {
   id: string
   baslik: string

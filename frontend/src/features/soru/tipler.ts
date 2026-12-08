@@ -27,5 +27,3 @@ export interface SoruEkleIstegi {
   secenekler: SecenekEkleIstegi[]
 }
 
-// Kahoot gibi her sik kendi renginde (1: kirmizi, 2: mavi, 3: sari, 4: yesil)
-export const SECENEK_RENKLERI = ['bg-red-500', 'bg-blue-500', 'bg-amber-500', 'bg-green-600']

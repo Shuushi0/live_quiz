@@ -19,13 +19,11 @@ export const router = createBrowserRouter([
     path: '/',
     element: <RootLayout />,
     children: [
-      // Giris yapilmamissa KorumaliSayfa zaten /giris'e yollar
-      { index: true, element: <Navigate to="/quizler" replace /> },
+      { index: true, element: <Navigate to="/kayit" replace /> },
+      //{ index: true, element: <Navigate to="/ornek-tablo" replace /> },
       { path: 'giris', element: <GirisSayfasi /> },
       { path: 'kayit', element: <KayitSayfasi /> },
       { path: 'ornek-tablo', element: <OrnekTabloSayfasi /> },
-
-      // Quiz sayfalari: sadece giris yapan kullanici gorebilir
       { path: 'quizler', element: <KorumaliSayfa><QuizListeSayfasi /></KorumaliSayfa> },
       { path: 'quizler/yeni', element: <KorumaliSayfa><QuizOlusturSayfasi /></KorumaliSayfa> },
       { path: 'quizler/:quizId', element: <KorumaliSayfa><QuizDetaySayfasi /></KorumaliSayfa> },

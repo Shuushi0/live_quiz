@@ -1,20 +1,16 @@
 import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import { quizDetayGetir } from './quizApi'
 import type { QuizDetay } from './tipler'
 import SoruEkleFormu from '../soru/SoruEkleFormu'
-import { SECENEK_RENKLERI } from '../soru/tipler'
 
 export default function QuizDetaySayfasi() {
-  // Adresteki :quizId kismi (/quizler/abc-123 -> "abc-123")
   const { quizId } = useParams()
-
   const [detay, setDetay] = useState<QuizDetay | null>(null)
   const [hata, setHata] = useState<string | null>(null)
-  // Soru eklenince 1 artirilir; useEffect bunu gorup quizi tekrar getirir
+  // soru eklenince artiyor, useEffect listeyi tekrar cekiyor
   const [yenile, setYenile] = useState(0)
 
-  // Quizi sorulariyla birlikte getir (sayfa acilinca ve soru eklenince)
   useEffect(() => {
     quizDetayGetir(quizId!)
       .then(setDetay)
@@ -23,65 +19,61 @@ export default function QuizDetaySayfasi() {
 
   if (hata) {
     return (
-      <div className="max-w-3xl mx-auto p-6 space-y-4">
-        <p className="p-4 rounded-xl bg-rose-50 text-rose-800">{hata}</p>
-        <Link to="/quizler" className="text-indigo-600 font-semibold hover:underline">← Quizlerime dön</Link>
+      <div className="max-w-5xl mx-auto p-6">
+        <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm font-medium">
+          {hata}
+        </div>
       </div>
     )
   }
 
   if (!detay) {
-    return <p className="max-w-3xl mx-auto p-6 text-slate-500">Yükleniyor...</p>
+    return <div className="p-8 text-center text-slate-500 font-medium">Yükleniyor...</div>
   }
 
   return (
-    <div className="max-w-3xl mx-auto p-6 space-y-6">
+    <div className="max-w-5xl mx-auto p-6 space-y-8">
       <div>
-        <Link to="/quizler" className="text-sm text-indigo-600 font-semibold hover:underline">← Quizlerim</Link>
-        <h1 className="text-3xl font-extrabold text-slate-800 mt-2">{detay.baslik}</h1>
-        {detay.aciklama && <p className="text-slate-600 mt-1">{detay.aciklama}</p>}
-        <p className="text-xs text-slate-500 mt-2">
-          {detay.sorular.length} soru · Puanlama: {detay.varsayilanPuanlamaTuru === 'Statik' ? 'Statik' : 'Hıza bağlı'} ·
-          Varsayılan süre: {detay.varsayilanSureSaniye} sn
-        </p>
+        <h1 className="text-3xl font-extrabold text-slate-800">{detay.baslik}</h1>
+        <p className="text-slate-600 mt-1">{detay.aciklama}</p>
       </div>
 
-      {/* SORULAR (backend Sira'ya gore sirali gonderiyor) */}
-      {detay.sorular.length === 0 ? (
-        <p className="p-6 text-center bg-white rounded-2xl border border-dashed border-slate-300 text-slate-500">
-          Bu quizde henüz soru yok. Aşağıdan ilk soruyu ekleyin.
-        </p>
-      ) : (
-        <ol className="space-y-4">
-          {detay.sorular.map((soru) => (
-            <li key={soru.id} className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-              <div className="flex items-start justify-between gap-4">
-                <h2 className="font-bold text-slate-800">
-                  {soru.sira}. {soru.metin}
-                </h2>
-                <span className="shrink-0 text-xs text-slate-500">
-                  {soru.sureSaniye} sn · {soru.puan} puan
-                </span>
-              </div>
-              <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {soru.secenekler.map((secenek, i) => (
-                  <div
-                    key={secenek.id}
-                    className={`px-3 py-2 rounded-lg text-white text-sm font-semibold ${SECENEK_RENKLERI[i]} ${
-                      secenek.dogruMu ? 'ring-4 ring-offset-1 ring-emerald-300' : 'opacity-60'
-                    }`}
-                  >
-                    {secenek.dogruMu ? '✓ ' : ''}
-                    {secenek.metin}
-                  </div>
-                ))}
-              </div>
-            </li>
-          ))}
-        </ol>
-      )}
+      <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div className="p-5 border-b border-slate-100">
+          <h2 className="text-xl font-bold text-slate-800">Sorular ({detay.sorular.length})</h2>
+        </div>
 
-      <SoruEkleFormu quizId={detay.id} varsayilanSure={detay.varsayilanSureSaniye} onEklendi={() => setYenile(yenile + 1)} />
+        {detay.sorular.length === 0 ? (
+          <div className="p-8 text-center text-slate-400">Henüz eklenmiş bir soru yok.</div>
+        ) : (
+          <div className="divide-y divide-slate-100">
+            {detay.sorular.map((soru) => (
+              <div key={soru.id} className="p-5">
+                <p className="font-semibold text-slate-800">
+                  {soru.sira}. {soru.metin}
+                </p>
+                <p className="text-xs text-slate-400">
+                  {soru.sureSaniye} sn · {soru.puan} puan
+                </p>
+                <ul className="mt-2 space-y-1 text-sm">
+                  {soru.secenekler.map((secenek) => (
+                    <li key={secenek.id} className={secenek.dogruMu ? 'text-emerald-700 font-semibold' : 'text-slate-600'}>
+                      {secenek.sira}) {secenek.metin}
+                      {secenek.dogruMu && (
+                        <span className="ml-2 inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800">
+                          Doğru
+                        </span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <SoruEkleFormu quizId={detay.id} onEklendi={() => setYenile(yenile + 1)} />
     </div>
   )
 }

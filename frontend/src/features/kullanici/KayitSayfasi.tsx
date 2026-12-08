@@ -23,9 +23,8 @@ export default function KayitSayfasi() {
     setYukleniyor(true)
     setMesaj(null)
     try {
-      const sonuc = await kayitOl(form)
-      // Kayit basariliysa giris sayfasina git, mesaji da yanina koy
-      navigate('/giris', { state: { mesaj: sonuc.mesaj } })
+      await kayitOl(form)
+      navigate('/giris')
     } catch (hata) {
       setMesaj({
         tur: 'hata',

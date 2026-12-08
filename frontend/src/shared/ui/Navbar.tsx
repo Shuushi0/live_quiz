@@ -4,17 +4,14 @@ import { oturumuGetir, oturumuKapat } from '../oturum'
 export default function Navbar() {
   const location = useLocation()
   const navigate = useNavigate()
-
-  // Sayfa her degistiginde Navbar yeniden cizilir, bilgi localStorage'dan tekrar okunur
   const kullanici = oturumuGetir()
 
-  // Giris yapildiysa uygulama sayfalari, yapilmadiysa giris/kayit linkleri
-  const linkler = kullanici
-    ? [{ baslik: 'Quizlerim', yol: '/quizler' }]
-    : [
-        { baslik: 'Giriş Yap', yol: '/giris' },
-        { baslik: 'Kayıt Ol', yol: '/kayit' },
-      ]
+  const linkler = [
+    { baslik: 'Giriş Yap', yol: '/giris' },
+    { baslik: 'Kayıt Ol', yol: '/kayit' },
+    { baslik: 'Quizlerim', yol: '/quizler' },
+    { baslik: 'Örnek CRUD Tablosu', yol: '/ornek-tablo' },
+  ]
 
   function cikisYap() {
     oturumuKapat()
@@ -35,8 +32,7 @@ export default function Navbar() {
 
         <nav className="flex items-center space-x-1">
           {linkler.map(({ baslik, yol }) => {
-            // /quizler/yeni ve /quizler/:id de Quizlerim'i aktif gostersin
-            const aktif = location.pathname.startsWith(yol)
+            const aktif = location.pathname === yol
             return (
               <Link
                 key={yol}
@@ -54,12 +50,10 @@ export default function Navbar() {
 
           {kullanici && (
             <>
-              <span className="px-3 text-sm text-slate-700">
-                Hoş geldin, <strong>{kullanici.adSoyad}</strong>
-              </span>
+              <span className="px-3 text-sm text-slate-600">Hoş geldin, {kullanici.adSoyad}</span>
               <button
                 onClick={cikisYap}
-                className="px-3 py-1.5 rounded-lg text-sm font-semibold text-rose-600 hover:bg-rose-50"
+                className="px-3 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-900"
               >
                 Çıkış Yap
               </button>
